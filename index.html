@@ -2,293 +2,57 @@
 <html lang="ja">
 <head>
     <meta charset="UTF-8">
-    <title>日語學習平台 - N4 語法與閱讀</title>
+    <title>日語學習平台</title>
     <style>
-        :root {
-            --bg-color: #f7f9fc;
-            --accent-color: #007acc;
-            --text-color: #333333;
-            --card-bg: #ffffff;
-            --border-color: #e1e4e8;
-        }
+        * { box-sizing: border-box; }
+        body { font-family: sans-serif; margin: 0; display: flex; height: 100vh; }
+        
+        /* 左邊目錄 */
+        nav { width: 260px; background: #eef4f8; padding: 20px; border-right: 1px solid #ccc; overflow-y: auto; }
+        h2 { font-size: 1.1em; color: #007acc; }
+        ul { list-style: none; padding: 0; }
+        li { margin-bottom: 5px; }
+        a { text-decoration: none; color: #333; display: block; padding: 8px; border-radius: 4px; }
+        a:hover { background: #dce7f0; color: #007acc; }
 
-        body {
-            background-color: var(--bg-color);
-            color: var(--text-color);
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-            line-height: 1.6;
-            max-width: 800px;
-            margin: 0 auto;
-            padding: 20px;
-        }
-
-        header {
-            border-bottom: 2px solid var(--border-color);
-            padding-bottom: 15px;
-            margin-bottom: 25px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        h1 { margin: 0; color: #222; }
-
-        .btn-toggle {
-            padding: 10px 16px;
-            font-size: 1em;
-            cursor: pointer;
-            background-color: var(--accent-color);
-            color: white;
-            border: none;
-            border-radius: 6px;
-            transition: background 0.2s;
-        }
-
-        .btn-toggle:hover {
-            background-color: #005f9e;
-        }
-
-        .section-title {
-            color: var(--accent-color);
-            border-left: 4px solid var(--accent-color);
-            padding-left: 10px;
-            margin-top: 30px;
-            margin-bottom: 15px;
-        }
-
-        .rule-card {
-            background: var(--card-bg);
-            border: 1px solid var(--border-color);
-            border-radius: 8px;
-            padding: 20px;
-            margin-bottom: 20px;
-            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
-            transition: transform 0.2s, box-shadow 0.2s;
-        }
-
-        .rule-card:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
-        }
-
-        .grammar-name {
-            font-size: 1.3em;
-            font-weight: bold;
-            margin-bottom: 10px;
-        }
-
-        .grammar-tag {
-            background: #eef4f8;
-            color: var(--accent-color);
-            padding: 2px 8px;
-            border-radius: 4px;
-            font-size: 0.8em;
-            margin-left: 10px;
-        }
-
-        .explanation {
-            font-size: 0.95em;
-            color: #555;
-            margin-bottom: 15px;
-        }
-
-        .examples {
-            list-style: none;
-            padding: 0;
-        }
-
-        .example-item {
-            margin-bottom: 12px;
-            padding-bottom: 10px;
-            border-bottom: 1px dashed #eee;
-        }
-
-        .example-item:last-child {
-            border-bottom: none;
-            margin-bottom: 0;
-        }
-
-        .jp-text {
-            font-size: 1.15em;
-            font-weight: bold;
-        }
-
-        .zh-text {
-            color: #666;
-            font-size: 0.95em;
-        }
-
-        .furigana {
-            font-size: 0.85em;
-            color: #666;
-            font-weight: normal;
-            display: none;
-        }
-
-        body.show-furigana .furigana {
-            display: inline;
-        }
-
-        .reading-section {
-            background: #fff;
-            border: 1px solid var(--border-color);
-            border-radius: 8px;
-            padding: 20px;
-            margin-top: 30px;
-        }
-
-        .reading-text {
-            font-size: 1.25em;
-            line-height: 2;
-            margin-top: 15px;
-        }
+        /* 右邊內容區 */
+        main { flex: 1; padding: 40px; overflow-y: auto; display: none; }
+        main.active { display: block; }
+        .furigana { display: none; font-size: 0.85em; color: #666; }
+        body.show-furigana .furigana { display: inline; }
     </style>
 </head>
 <body class="show-furigana">
 
-    <header>
-        <h1>日語語法與閱讀平台</h1>
-        <button class="btn-toggle" onclick="toggleFurigana()">切換讀音顯示</button>
-    </header>
-
-    <!-- 語法區塊 1 -->
-    <h2 class="section-title">核心語法學習</h2>
-
-    <div class="rule-card">
-        <div class="grammar-name">
-            1. ～てしまう <span class="grammar-tag">大家的日本語・第29課</span>
-        </div>
-        <p class="explanation">表示動作完全結束／徹底完成，或帶有無奈、後悔的語氣。</p>
-        <ul class="examples">
-            <li class="example-item">
-                <div class="jp-text">宿題<span class="furigana">（しゅくだい）</span>を全部<span class="furigana">（ぜんぶ）</span>やってしまいました。</div>
-                <div class="zh-text">作業已經全部做完了。</div>
-            </li>
-            <li class="example-item">
-                <div class="jp-text">財布<span class="furigana">（さいふ）</span>を電車<span class="furigana">（でんしゃ）</span>に忘<span class="furigana">（わす）</span>れてしまいました。</div>
-                <div class="zh-text">不小心把錢包忘在電車裡了。</div>
-            </li>
-            <li class="example-item">
-                <div class="jp-text">鍵<span class="furigana">（かぎ）</span>を落<span class="furigana">（お）</span>としてしまいました。</div>
-                <div class="zh-text">把鑰匙弄丟了。</div>
-            </li>
-            <li class="example-item">
-                <div class="jp-text">ケーキを全部<span class="furigana">（ぜんぶ）</span>食<span class="furigana">（た）</span>べてしまいました。</div>
-                <div class="zh-text">把蛋糕全部吃光了。</div>
-            </li>
-            <li class="example-item">
-                <div class="jp-text">電車<span class="furigana">（でんしゃ）</span>に乗<span class="furigana">（の）</span>り遅<span class="furigana">（おく）</span>れてしまいました。</div>
-                <div class="zh-text">搭不上電車了。</div>
-            </li>
+    <nav>
+        <h2>JLPT 程度</h2>
+        <ul>
+            <li><a href="#" onclick="showSection('n4-1')">N4: ～てしまう</a></li>
+            <li><a href="#" onclick="showSection('n4-2')">N4: ～ように</a></li>
         </ul>
-    </div>
+    </nav>
 
-    <!-- 語法區塊 2 -->
-    <div class="rule-card">
-        <div class="grammar-name">
-            2. ～ように <span class="grammar-tag">大家的日本語・第36課</span>
-        </div>
-        <p class="explanation">表示為了達到某種目的而進行持續的習慣性動作。</p>
-        <ul class="examples">
-            <li class="example-item">
-                <div class="jp-text">風邪<span class="furigana">（かぜ）</span>を引<span class="furigana">（ひ）</span>かないように、毎日<span class="furigana">（まいにち）</span>手洗<span class="furigana">（てあら）</span>いをします。</div>
-                <div class="zh-text">為了不感冒，我每天都洗手。</div>
-            </li>
-            <li class="example-item">
-                <div class="jp-text">日本語<span class="furigana">（にほんご）</span>が話<span class="furigana">（はな）</span>せるように、毎日<span class="furigana">（まいにち）</span>練習<span class="furigana">（れんしゅう）</span>します。</div>
-                <div class="zh-text">為了能夠說日語，我每天練習。</div>
-            </li>
-            <li class="example-item">
-                <div class="jp-text">皆<span class="furigana">（みな）</span>さんに聞<span class="furigana">（き）</span>こえるように、大<span class="furigana">（おお）</span>きな声<span class="furigana">（こえ）</span>で話<span class="furigana">（はな）</span>します。</div>
-                <div class="zh-text">為了讓大家聽見，我會大聲說話。</div>
-            </li>
-            <li class="example-item">
-                <div class="jp-text">忘<span class="furigana">（わす）</span>れないように、手帳<span class="furigana">（てちょう）</span>に書<span class="furigana">（か）</span>いておきます。</div>
-                <div class="zh-text">為了不忘記，我先記在筆記本上。</div>
-            </li>
-            <li class="example-item">
-                <div class="jp-text">早<span class="furigana">（はや）</span>く起<span class="furigana">（お）</span>きられるように、目覚<span class="furigana">（めざ）</span>まし時計<span class="furigana">（どけい）</span>をセットします。</div>
-                <div class="zh-text">為了能早起，我設定了鬧鐘。</div>
-            </li>
-        </ul>
-    </div>
+    <main id="n4-1" class="active">
+        <h1>～てしまう</h1>
+        <p>解釋：表示動作完全結束，或帶有無奈語氣。</p>
+        <p>宿題<span class="furigana">（しゅくだい）</span>をやってしまいました。</p>
+    </main>
 
-    <!-- 綜合閱讀練習 -->
-    <div class="reading-section">
-        <h2 class="section-title">綜合閱讀練習</h2>
-        <p>請嘗試閱讀以下短文，檢視語法應用：</p>
-        <div class="reading-text">
-            昨日<span class="furigana">（きのう）</span>、電車<span class="furigana">（でんしゃ）</span>の切符<span class="furigana">（きっぷ）</span>を忘<span class="furigana">（わす）</span>れてしまいました。<br>
-            会社<span class="furigana">（かいしゃ）</span>に遅刻<span class="furigana">（ちこく）</span>しないように、タクシーに乗<span class="furigana">（の）</span>りました。<br>
-            明日<span class="furigana">（あした）</span>から、必<span class="furigana">（かなら）</span>ず手帳<span class="furigana">（てちょう）</span>を見<span class="furigana">（み）</span>るようにします。
-        </div>
-    </div>
+    <main id="n4-2">
+        <h1>～ように</h1>
+        <p>解釋：表示為了達到某種目的而進行持續的習慣性動作。</p>
+        <p>風邪<span class="furigana">（かぜ）</span>を引かないようにします。</p>
+    </main>
 
     <script>
+        function showSection(id) {
+            document.querySelectorAll('main').forEach(el => el.classList.remove('active'));
+            document.getElementById(id).classList.add('active');
+        }
+
         function toggleFurigana() {
             document.body.classList.toggle('show-furigana');
         }
     </script>
-<div class="reading-practice">
-    <h2 class="section-title">綜合閱讀練習（100–200字）</h2>
-    <p>請閱讀以下短文，並為括號處選擇正確嘅日語助詞或副詞：</p>
-    
-    <div class="passage" style="font-size: 1.25em; line-height: 2.2; margin: 20px 0;">
-        今日<span class="furigana">（きょう）</span>はいい天気ですね。<br>
-        朝、
-        <select id="q1">
-            <option value="wrong">は</option>
-            <option value="wrong">を</option>
-            <option value="correct">が</option>
-        </select> 
-        散歩<span class="furigana">（さんぽ）</span>をしました。<br>
-        公園<span class="furigana">（こうえん）</span>
-        <select id="q2">
-            <option value="wrong">に</option>
-            <option value="correct">で</option>
-            <option value="wrong">を</option>
-        </select> 
-        犬を見ました。<br>
-        犬は
-        <select id="q3">
-            <option value="correct">とても</option>
-            <option value="wrong">ゆっくり</option>
-            <option value="wrong">まだ</option>
-        </select> 
-        元気<span class="furigana">（げんき）</span>に走っていました。<br>
-        明日<span class="furigana">（あした）</span>も早起<span class="furigana">（はやお）</span>きしようと思<span class="furigana">（おも）</span>います。<br>
-        日本語<span class="furigana">（にほんご）</span>の勉強<span class="furigana">（べんきょう）</span>は
-        <select id="q4">
-            <option value="correct">いつも</option>
-            <option value="wrong">少し</option>
-            <option value="wrong">全然</option>
-        </select> 
-        楽<span class="furigana">（たの）</span>しいです。
-    </div>
-
-    <button onclick="checkReading()" style="padding: 10px 20px; font-size: 1em; cursor: pointer;">檢查所有答案</button>
-    <span id="reading-result" style="margin-left: 10px; font-weight: bold;"></span>
-</div>
-
-<script>
-function checkReading() {
-    const q1 = document.getElementById('q1').value;
-    const q2 = document.getElementById('q2').value;
-    const q3 = document.getElementById('q3').value;
-    const q4 = document.getElementById('q4').value;
-    const result = document.getElementById('reading-result');
-
-    if (q1 === 'correct' && q2 === 'correct' && q3 === 'correct' && q4 === 'correct') {
-        result.innerHTML = '全部正確！你對助詞同副詞掌握得好好！ ✔️';
-        result.style.color = 'green';
-    } else {
-        result.innerHTML = '有啲選項揀錯咗喎，試下再檢查一次。 ❌';
-        result.style.color = 'red';
-    }
-}
-</script>
-
-    
-
 </body>
 </html>
