@@ -1,0 +1,38 @@
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>Japanese Learning Platform - N4</title>
+    <style>
+        body { font-family: sans-serif; padding: 20px; line-height: 1.6; }
+        .card { border: 1px solid #ccc; padding: 15px; margin-bottom: 20px; border-radius: 8px; }
+        .furigana { font-size: 0.8em; color: #666; }
+        h2 { margin-top: 0; }
+        button { padding: 8px 16px; cursor: pointer; }
+    </style>
+</head>
+<body>
+
+    <button onclick="toggleFurigana()">Toggle Furigana</button>
+
+    <div id="app">
+        <!-- N4 Example Grammar Rule -->
+        <div class="card">
+            <h2>〜てしまう (to finish completely / regret)</h2>
+            <p><strong>Example 1:</strong> 宿題（<span class="furigana">しゅくだい</span>）を全部（<span class="furigana">ぜんぶ</span>）やってしまいました。</p>
+            <p><strong>Example 2:</strong> 財布（<span class="furigana">さいふ</span>）を電車（<span class="furigana">でんしゃ</span>）に忘（<span class="furigana">わす</span>）れてしまいました。</p>
+            <p><strong>Example 3:</strong> 鍵（<span class="furigana">かぎ</span>）を落（<span class="furigana">お</span>）としてしまいました。</p>
+            <p><strong>Example 4:</strong> ケーキを全部（<span class="furigana">ぜんぶ</span>）食（<span class="furigana">た</span>）べてしまいました。</p>
+            <p><strong>Example 5:</strong> 電車（<span class="furigana">でんしゃ</span>）に乗（<span class="furigana">の</span>）り遅（<span class="furigana">おく</span>）れてしまいました。</p>
+        </div>
+    </div>
+
+    <script>
+        function toggleFurigana() {
+            const spans = document.querySelectorAll('.furigana');
+            spans.forEach(span => {
+                span.style.display = (span.style.display === 'none') ? 'inline' : 'none';
+            });
+        }
+    </script>
+</body>
+</html>
