@@ -54,5 +54,55 @@
             document.body.classList.toggle('show-furigana');
         }
     </script>
+    <div class="reading-practice">
+    <h2 class="section-title">綜合閱讀練習（100–200字）</h2>
+    <p>請閱讀以下短文，並為括號處選擇正確嘅日語助詞、副詞或文法：</p>
+    
+    <div class="passage" style="font-size: 1.25em; line-height: 2.2; margin: 20px 0;">
+        毎日、仕事のあとカフェで日本語の勉強をしています。<br>
+        静かな場所
+        <select id="q1">
+            <option value="wrong">に</option>
+            <option value="correct">で</option>
+            <option value="wrong">を</option>
+        </select> 
+        集中できます。<br>
+        日本語の文法は
+        <select id="q2">
+            <option value="wrong">ゆっくり</option>
+            <option value="correct">とても</option>
+            <option value="wrong">まだ</option>
+        </select> 
+        難しいですが、毎日少しずつ練習しています。<br>
+        来年、日本へ旅行
+        <select id="q3">
+            <option value="wrong">して</option>
+            <option value="correct">しよう</option>
+            <option value="wrong">した</option>
+        </select> 
+        と思っています。
+    </div>
+
+    <button onclick="checkReading()" style="padding: 10px 20px; font-size: 1em; cursor: pointer;">檢查所有答案</button>
+    <span id="reading-result" style="margin-left: 10px; font-weight: bold;"></span>
+</div>
+
+<script>
+function checkReading() {
+    const q1 = document.getElementById('q1').value;
+    const q2 = document.getElementById('q2').value;
+    const q3 = document.getElementById('q3').value;
+    const result = document.getElementById('reading-result');
+
+    if (q1 === 'correct' && q2 === 'correct' && q3 === 'correct') {
+        result.innerHTML = '全部正確！你嘅語法同詞彙運用得非常好！ ✔️';
+        result.style.color = 'green';
+    } else {
+        result.innerHTML = '有啲選項揀錯咗喎，試下再檢查一次。 ❌';
+        result.style.color = 'red';
+    }
+}
+</script>
+
 </body>
 </html>
