@@ -229,5 +229,33 @@
             document.body.classList.toggle('show-furigana');
         }
     </script>
+    <div class="practice-section">
+    <h3>副詞練習</h3>
+    <p>每日朝早我都會去跑步。</p>
+    
+    <select id="adverb-select">
+        <option value="wrong1">慢慢</option>
+        <option value="correct">毎日</option>
+    </select>
+    
+    <button onclick="checkAnswer()">檢查</button>
+    <span id="result-icon"></span>
+</div>
+
+<script>
+function checkAnswer() {
+    const select = document.getElementById('adverb-select');
+    const result = document.getElementById('result-icon');
+
+    if (select.value === 'correct') {
+        result.innerHTML = ' ✔️';
+        result.style.color = 'green';
+    } else {
+        result.innerHTML = ' ❌ (揀錯咗，試下再揀過)';
+        result.style.color = 'red';
+    }
+}
+</script>
+
 </body>
 </html>
