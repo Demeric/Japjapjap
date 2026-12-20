@@ -1,39 +1,69 @@
 <html lang="ja">
-<head>
-    <meta charset="UTF-8">
-    <title>Japanese Learning Platform - N4</title>
+<head><meta charset="UTF-8">
+    <title>Daily Japanese Practice - JLPT N4</title>
     <style>
-        body { font-family: sans-serif; padding: 20px; line-height: 1.6; }
-        .card { border: 1px solid #ccc; padding: 15px; margin-bottom: 20px; border-radius: 8px; }
-        .furigana { font-size: 0.8em; color: #666; }
-        h2 { margin-top: 0; }
-        button { padding: 8px 16px; cursor: pointer; }
+        body { font-family: sans-serif; line-height: 1.6; max-width: 800px; margin: 0 auto; padding: 20px; color: #333; }
+        header { border-bottom: 2px solid #eee; padding-bottom: 10px; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center; }
+        .intro { background: #f9f9fb; padding: 15px; border-radius: 5px; margin-bottom: 30px; }
+        .day-section { margin-bottom: 40px; }
+        .rule-card { background: #fff; border: 1px solid #e1e4e8; border-radius: 8px; padding: 20px; margin-bottom: 20px; box-shadow: 0 2px 4px rgba(0,0,0,0.05); }
+        .sentence { font-size: 1.2em; margin: 10px 0; }
+        .furigana { color: #666; font-size: 0.85em; display: none; }
+        body.show-furigana .furigana { display: inline; }
+        button { padding: 8px 16px; font-size: 1em; cursor: pointer; background-color: #007acc; color: white; border: none; border-radius: 4px; }
+        button:hover { background-color: #005f9e; }
     </style>
 </head>
-<body>
+<body class="show-furigana">
 
-    <button onclick="toggleFurigana()">Toggle Furigana</button>
+    <header>
+        <h1>JLPT N4 Daily Study Platform</h1>
+        <button onclick="toggleFurigana()">Toggle Furigana</button>
+    </header>
 
-    <div id="app">
-        <!-- N4 Example Grammar Rule -->
-        <div class="card">
-            <h2>〜てしまう (to finish completely / regret)</h2>
-            <p><strong>Example 1:</strong> 宿題（<span class="furigana">しゅくだい</span>）を全部（<span class="furigana">ぜんぶ</span>）やってしまいました。</p>
-            <p><strong>Example 2:</strong> 財布（<span class="furigana">さいふ</span>）を電車（<span class="furigana">でんしゃ</span>）に忘（<span class="furigana">わす</span>）れてしまいました。</p>
-            <p><strong>Example 3:</strong> 鍵（<span class="furigana">かぎ</span>）を落（<span class="furigana">お</span>）としてしまいました。</p>
-            <p><strong>Example 4:</strong> ケーキを全部（<span class="furigana">ぜんぶ</span>）食（<span class="furigana">た</span>）べてしまいました。</p>
-            <p><strong>Example 5:</strong> 電車（<span class="furigana">でんしゃ</span>）に乗（<span class="furigana">の</span>）り遅（<span class="furigana">おく</span>）れてしまいました。</p>
+    <section class="intro">
+        <h2>Daily Challenge Structure</h2>
+        <p>Review the daily grammar points below. Try reading the sentences aloud before toggling the furigana.</p>
+    </section>
+
+    <!-- Day 1 Practice -->
+    <section class="day-section">
+        <h2>Day 1: Expectation and Contrast</h2>
+
+        <div class="rule-card">
+            <h3>1. ～はずだ (hazu da) - Expected to / Should</h3>
+            <p class="sentence">
+                駅のコインロッカーに荷物を入れた<span class="furigana">（にもつをいれた）</span>はずだ。<br>
+                I should have put my luggage in the station coin locker.
+            </p>
         </div>
-    </div>
+
+        <div class="rule-card">
+            <h3>2. ～のに (noni) - Despite / Even though...</h3>
+            <p class="sentence">
+                時間通りに家を出た<span class="furigana">（じかんどおりにいえた）</span>のに、遅刻した。<br>
+                Even though I left the house on time, I was late.
+            </p>
+        </div>
+    </section>
+
+    <!-- Day 2 Practice -->
+    <section class="day-section">
+        <h2>Day 2: Purpose and Habit</h2>
+
+        <div class="rule-card">
+            <h3>3. ～ように (you ni) - In order to / So that...</h3>
+            <p class="sentence">
+                毎日漢字を練習する<span class="furigana">（れんしゅうする）</span>ようにしている。<br>
+                I make it a rule to practice kanji every day.
+            </p>
+        </div>
+    </section>
 
     <script>
         function toggleFurigana() {
-            const spans = document.querySelectorAll('.furigana');
-            spans.forEach(span => {
-                span.style.display = (span.style.display === 'none') ? 'inline' : 'none';
-            });
+            document.body.classList.toggle('show-furigana');
         }
     </script>
 </body>
-</html> 
- 
+</html>
