@@ -12,6 +12,31 @@
         body.show-furigana .furigana { display: inline; }
         button { padding: 8px 16px; font-size: 1em; cursor: pointer; background-color: #007acc; color: white; border: none; border-radius: 4px; }
         button:hover { background-color: #005f9e; }
+        :root {
+  --bg-color: #f7f9fc;
+  --accent-color: #007acc;
+}
+
+body {
+  background-color: var(--bg-color);
+  font-family: sans-serif;
+}
+
+.rule-card {
+  background: #ffffff;
+  border: 1px solid #e1e4e8;
+  border-radius: 8px;
+  padding: 16px;
+  margin-bottom: 12px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.rule-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+
     </style>
 </head>
 <body class="show-furigana">
